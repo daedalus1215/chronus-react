@@ -1,88 +1,56 @@
 import React from 'react';
-import Drawer from '@mui/material/Drawer';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import { Link } from 'react-router-dom';
-import { navigationItems } from './navigation-items';
+import { Link, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
+import { List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { navigationItems } from './navigation-items';
+import styles from './DesktopSidebar.module.css';
 
 type DesktopSidebarProps = {
   isOpen: boolean;
 }
 
-export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({ isOpen }) => {
-  const drawerWidth = isOpen ? 200 : 65;
+export const DesktopSidebar: React.FC<DesktopSidebarProps> = () => {
+  const location = useLocation();
 
   return (
-    <Box sx={{ display: "flex" }}>
-      {/* Sidebar */}
-      <Drawer
-        variant="permanent"
-        sx={{
-          width: drawerWidth,
-          flexShrink: 0,
-          transition: 'width 0.2s ease-in-out',
-          [`& .MuiDrawer-paper`]: {
-            top: 64,  
-            width: drawerWidth,
-            boxSizing: "border-box",
-            overflowX: 'hidden',
-            transition: 'width 0.2s ease-in-out',
-            backgroundColor: 'background.default',
-            borderRight: '1px solid',
-            borderColor: 'divider',
-          },
-        }}
-      >
-        <Toolbar />
-        <Box sx={{ overflow: "auto" }}>
-          <List>
-            {navigationItems.map((item) => (
-              <ListItem key={item.path} disablePadding>
-                <ListItemButton 
-                  component={Link} 
-                  to={item.path}
+    <Box className={styles.sidebar}>
+      {/* Header */}
+      <Box className={styles.header}>
+        <Link to="/" className={styles.brand}>
+          <img src="/chronus-white.svg" alt="Logo" className={styles.logo} />
+          <span className={styles.name}>Chronus</span>
+        </Link>
+      </Box>
+
+      {/* Navigation Items */}
+      <List className={styles.nav}>
+        {navigationItems.map((item) => {
+          const isActive = location.pathname === item.path;
+          return (
+            <ListItem key={item.path} disablePadding>
+              <ListItemButton
+                component={Link}
+                to={item.path}
+                className={`${styles.navItem} ${isActive ? styles.active : ''}`}
+              >
+                <ListItemIcon className={styles.navIcon}>
+                  <item.icon />
+                </ListItemIcon>
+                <ListItemText 
+                  primary={item.label}
                   sx={{
-                    minHeight: 48,
-                    justifyContent: isOpen ? 'initial' : 'center',
-                    px: 2.5,
-                    '&:hover': {
-                      backgroundColor: 'action.hover',
+                    '& .MuiListItemText-primary': {
+                      fontSize: '0.875rem',
+                      fontWeight: isActive ? 600 : 400,
+                      color: isActive ? '#fff' : '#9ca3af',
                     },
-                    borderRadius: '8px',
-                    mx: '4px',
                   }}
-                >
-                  <ListItemIcon
-                    sx={{
-                      minWidth: 0,
-                      mr: isOpen ? 2 : 'auto',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <item.icon />
-                  </ListItemIcon>
-                  {isOpen && (
-                    <ListItemText 
-                      primary={item.label} 
-                      sx={{ 
-                        opacity: 1,
-                        transition: 'opacity 0.2s ease-in-out',
-                      }} 
-                    />
-                  )}
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-        </Box>
-      </Drawer>
+                />
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+      </List>
     </Box>
   );
-}
-
-
+};
