@@ -2,7 +2,7 @@ import React from 'react';
 import { Fab, CircularProgress } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import { useAuth } from '../../auth/useAuth';
-import { NoteListView } from './components/NoteListView/NoteListView';
+import { DesktopNoteListView } from './components/NoteListView/DesktopNoteListView/DesktopNoteListView';
 import { useCreateNote } from './hooks/useCreateNote';
 import { CreateNoteMenu } from './components/CreateNoteMenu/CreateNoteMenu';
 import { Header } from '../../components/Header/Header';
@@ -10,6 +10,7 @@ import { NOTE_TYPES } from '../../constant';
 import { useLocation, useParams } from 'react-router-dom';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import styles from './HomePage.module.css';
+import { MobileNoteListView } from './components/NoteListView/MobileNoteListVIew/MobileNoteListView';
 
 export const HomePage: React.FC = () => {
   const { user } = useAuth();
@@ -39,7 +40,7 @@ export const HomePage: React.FC = () => {
     <div className={styles.homePage}>
       <Header />
           <main className={`${styles.main} ${isMobile ? styles.mainMobile : styles.mainDesktop}`}>
-        <NoteListView type={noteType} tagId={tagId} />
+        {isMobile ? <MobileNoteListView type={noteType} tagId={tagId} /> : <DesktopNoteListView type={noteType} tagId={tagId} />}
       </main>
       <Fab 
         color="primary"

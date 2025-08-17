@@ -1,8 +1,8 @@
 import React, { useCallback, useRef } from "react";
-import { useNotes } from "../../hooks/useNotes";
-import { NoteItem } from "./NoteItem/NoteItem";
-import { SearchBar } from "./SearchBar/SearchBar";
-import styles from "./NoteListView.module.css";
+import { useNotes } from "../../../hooks/useNotes";
+import { NoteItem } from "../NoteItem/NoteItem";
+import { SearchBar } from "../SearchBar/SearchBar";
+import styles from "./MobileNoteListView.module.css";
 
 const LoadingSpinner: React.FC = () => (
   <div className={styles.loadingSpinner}>Loading...</div>
@@ -17,7 +17,7 @@ type NoteListViewProps = {
   tagId?: string;
 };
 
-export const NoteListView: React.FC<NoteListViewProps> = ({ type, tagId }) => {
+export const MobileNoteListView: React.FC<NoteListViewProps> = ({ type, tagId }) => {
   const { 
     notes, 
     isLoading, 

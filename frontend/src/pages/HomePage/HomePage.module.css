@@ -16,7 +16,9 @@
 }
 
 .mainDesktop {
-  left: 200px;
+  left: 182px;
   width: 400px;
+  padding: 0;
+  top: 50px
 }
  
