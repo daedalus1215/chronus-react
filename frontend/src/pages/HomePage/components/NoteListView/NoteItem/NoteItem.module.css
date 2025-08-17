@@ -19,6 +19,15 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.noteListItem.selected {
+  background-color: #1a1a1a;
+  border-left-color: #6366f1;
+}
+
+.noteListItem.selected:hover {
+  background-color: #222;
+}
+
 .noteListItem:active {
   transform: translateY(0px);
   background-color: #222;

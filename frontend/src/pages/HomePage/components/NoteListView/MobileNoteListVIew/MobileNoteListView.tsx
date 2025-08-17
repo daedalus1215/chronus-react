@@ -13,7 +13,7 @@ const NoMoreNotes: React.FC = () => (
 );
 
 type NoteListViewProps = {
-  type?: 'memo' | 'checkList';
+  type?: 'MEMO' | 'CHECKLIST';
   tagId?: string;
 };
 
