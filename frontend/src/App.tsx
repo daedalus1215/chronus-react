@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { useAuth } from './auth/useAuth';
+import { SidebarProvider } from './contexts/SidebarContext';
 import { HomePage } from './pages/HomePage/HomePage';
 import { LoginPage } from './pages/LoginPage/LoginPage';
 import { RegisterPage } from './pages/RegisterPage/RegisterPage';
@@ -53,7 +54,9 @@ export function App() {
       <ThemeProvider theme={muiTheme}>
         <CssBaseline />
         <Router>
-          <AppRoutes />
+          <SidebarProvider>
+            <AppRoutes />
+          </SidebarProvider>
         </Router>
       </ThemeProvider>
     </AuthProvider>

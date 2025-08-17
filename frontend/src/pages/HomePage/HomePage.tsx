@@ -8,12 +8,14 @@ import { CreateNoteMenu } from './components/CreateNoteMenu/CreateNoteMenu';
 import { Header } from '../../components/Header/Header';
 import { NOTE_TYPES } from '../../constant';
 import { useLocation, useParams } from 'react-router-dom';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import styles from './HomePage.module.css';
 
 export const HomePage: React.FC = () => {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const { createNote, isCreating } = useCreateNote();
-  const [showMenu, setShowMenu] = React.useState(false);
+  const [showMenu, setShowMenu] = React.useState(false);  
   const location = useLocation();
   let noteType: 'memo' | 'checkList' | undefined;
   if (location.pathname === '/memos') noteType = 'memo';
@@ -36,7 +38,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className={styles.homePage}>
       <Header />
-      <main className={styles.main}>
+          <main className={`${styles.main} ${isMobile ? styles.mainMobile : styles.mainDesktop}`}>
         <NoteListView type={noteType} tagId={tagId} />
       </main>
       <Fab 
